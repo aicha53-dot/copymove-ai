@@ -1,0 +1,2 @@
+image_threshold,pixel_threshold,val_f1,val_dice,mode,checkpoint,checkpoint_sha256,size,manifest_sha256,epoch,training_parameters
+0.38536596298217773,0.4,0.723404255319149,0.23988396222144256,rgb,unet_rgb.pth,0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4,256,609bde50515c6e2cdb5c472c2dbc48c9aead4ae1acd528539a3cc7cbd4892229,11,"{'epochs_max': 25, 'batch_size': 4, 'patience': 5, 'learning_rate': 0.0001, 'seed': 42, 'train_variants': ['BASE', 'JC5', 'NA2', 'IB2', 'BC2', 'CR2', 'CA2'], 'augmentation': 'horizontal_flip_train_only'}"

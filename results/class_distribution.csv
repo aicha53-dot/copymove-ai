@@ -1,0 +1,5 @@
+dataset,label,images,groupes
+COVERAGE,0,100,100
+COVERAGE,1,91,91
+CoMoFoD,0,5000,200
+CoMoFoD,1,4975,199
