@@ -11,3 +11,5 @@ data/processed/
 *.pth
 *.ckpt
 .env
+
+results/inference/
