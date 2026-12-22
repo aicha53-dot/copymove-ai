@@ -1,0 +1,63 @@
+{
+  "checked": 16082,
+  "changed": [],
+  "forbidden": [],
+  "authorized_additions": 8361,
+  "groups": {
+    "data/raw/comofod/": {
+      "count": 10403,
+      "before": "9c652a1c0fdb369d80bec140c7b1377aab5b30006cba69cb669960a539cd0e18",
+      "after": "9c652a1c0fdb369d80bec140c7b1377aab5b30006cba69cb669960a539cd0e18"
+    },
+    "data/raw/coverage/": {
+      "count": 505,
+      "before": "9c7550930e21167fdba6cce6b13d869dfb6b05671e62adb250c88f1009cd4e99",
+      "after": "9c7550930e21167fdba6cce6b13d869dfb6b05671e62adb250c88f1009cd4e99"
+    },
+    "data/raw/casia_cmfd/": {
+      "count": 5123,
+      "before": "5de42f27fd2b5f99a5c1fefca85dab84e92cfd667f98ba937475dd8d4b6b4fa4",
+      "after": "5de42f27fd2b5f99a5c1fefca85dab84e92cfd667f98ba937475dd8d4b6b4fa4"
+    },
+    "data/processed/": {
+      "count": 3,
+      "before": "0f2dd0662ab8965d323b17d3ed673c46dc5318f7c0355124fd10804df2d8c679",
+      "after": "0f2dd0662ab8965d323b17d3ed673c46dc5318f7c0355124fd10804df2d8c679"
+    },
+    "models/": {
+      "count": 3,
+      "before": "c82b86817cf0eb79358e4bc84a960dffedb2577e4d9a8c2055d54714746ec465",
+      "after": "c82b86817cf0eb79358e4bc84a960dffedb2577e4d9a8c2055d54714746ec465"
+    },
+    "results/": {
+      "count": 28,
+      "before": "467fe2477b2e25ca7ffe14c10b29c4dbd0f542cef8d1452cb6b314caf2a89b28",
+      "after": "467fe2477b2e25ca7ffe14c10b29c4dbd0f542cef8d1452cb6b314caf2a89b28"
+    },
+    "app/": {
+      "count": 4,
+      "before": "e508d5a713bd5d5b1245e90eba934f9fff03701c6ada01ffde28bfee7cc1bfa2",
+      "after": "e508d5a713bd5d5b1245e90eba934f9fff03701c6ada01ffde28bfee7cc1bfa2"
+    },
+    "src/": {
+      "count": 4,
+      "before": "6df5d9d7bbc396abb9f09a4bc3335d83c1c63f1be00fb95373378a0161de273b",
+      "after": "6df5d9d7bbc396abb9f09a4bc3335d83c1c63f1be00fb95373378a0161de273b"
+    },
+    "tests/": {
+      "count": 3,
+      "before": "dcc1193c6fd6e35429b420cfb5621889418bb916027cb2afcc940d1cf0a4d83c",
+      "after": "dcc1193c6fd6e35429b420cfb5621889418bb916027cb2afcc940d1cf0a4d83c"
+    },
+    "notebooks/": {
+      "count": 5,
+      "before": "348eaa5ea45adc1703796a74224ca78d6d18234c1249e9a5356bd425df9f61bb",
+      "after": "348eaa5ea45adc1703796a74224ca78d6d18234c1249e9a5356bd425df9f61bb"
+    },
+    "docs/": {
+      "count": 1,
+      "before": "4edd99dead7eed5fbcc5f30f83bbbb27010272fc63f40948de49155d52260de5",
+      "after": "4edd99dead7eed5fbcc5f30f83bbbb27010272fc63f40948de49155d52260de5"
+    }
+  }
+}

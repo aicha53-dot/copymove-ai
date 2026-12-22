@@ -1,0 +1,41 @@
+{
+  "config": {
+    "mode": "median",
+    "size": 256,
+    "seed": 42,
+    "batch": 8,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "epochs": 8,
+    "scheduler": "cosine per update",
+    "patience": 3,
+    "min_delta": 0.001,
+    "minimum_epochs": 4,
+    "flip": 0.5,
+    "kind": "dice",
+    "classification_weight": 0.5,
+    "precision": "FP32",
+    "tag": "M2_fold2",
+    "fold": 2,
+    "similarity": false,
+    "model": "M2",
+    "manifests": {
+      "fit": "dd9a1d67dd9bd4b42466ef1d9fb57c7103d99fee9abc92f8c68b08fe252cc8cf",
+      "calibration": "754f0cb6ecb3c1becc148eefba985befc94cec79bfad19746fa4f3577d63605b"
+    }
+  },
+  "best_epoch": 6,
+  "best_loss": 1.6232892274856567,
+  "epochs": 8,
+  "admissible": false,
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "stop": "budget",
+  "sha256": "a928ed52a76abae4cb28528f089fc90253bd8d8a35c7d32af74e09626c1645c7",
+  "path": "results/training_v5/M2_fold2/best.pt",
+  "seconds": 47.07637760002399,
+  "peak_MiB": 882.1376953125
+}

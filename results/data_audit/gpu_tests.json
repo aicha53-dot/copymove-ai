@@ -1,0 +1,73 @@
+{
+  "torch": "2.9.1+cu128",
+  "routes": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/metrics": 200,
+    "/api/science": 200
+  },
+  "cuda_available": true,
+  "images": {
+    "001_F.png": {
+      "max_abs": 1.8775463104248047e-06,
+      "score_delta": 0.0,
+      "mask_flips": 0,
+      "cpu_score": 0.9915384650230408,
+      "api_score": 0.9915384650230408,
+      "decision": 1,
+      "sift": 48,
+      "post_status": 200
+    },
+    "001_O.png": {
+      "max_abs": 1.4901161193847656e-06,
+      "score_delta": 0.0,
+      "mask_flips": 0,
+      "cpu_score": 0.9701817035675049,
+      "api_score": 0.9701817035675049,
+      "decision": 1,
+      "sift": 30,
+      "post_status": 200
+    }
+  },
+  "profile": "gpu",
+  "api_version": "2.0.0",
+  "checkpoint_sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+  "passed": [
+    "test_content_type",
+    "test_dimensions",
+    "test_empty",
+    "test_health",
+    "test_host",
+    "test_image",
+    "test_interface",
+    "test_invalid",
+    "test_origin",
+    "test_size",
+    "test_allowlist",
+    "test_batches",
+    "test_experiments",
+    "test_filters",
+    "test_legacy_compatibility",
+    "test_lock",
+    "test_masks",
+    "test_no_leak",
+    "test_partitions",
+    "test_raw_planes",
+    "test_real_training_batches",
+    "test_synchronization",
+    "test_train_only",
+    "test_reject_drift",
+    "test_roundoff",
+    "test_absente",
+    "test_equivalence_detecteur",
+    "test_illisible",
+    "test_uniforme",
+    "test_checkpoint_hash",
+    "test_details",
+    "test_missing_weights",
+    "test_science",
+    "test_unet_and_compare",
+    "test_unknown_model"
+  ],
+  "summary": "Ran 35 tests in 4.920s"
+}

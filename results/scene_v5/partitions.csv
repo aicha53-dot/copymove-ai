@@ -1,0 +1,11 @@
+dataset,split,rows,pairs,old_scenes,components,positives
+CASIA_CMFD,auxiliary,1838,789,789,780,1049
+CASIA_CMFD,excluded,63,28,28,28,35
+CASIA_CMFD,historical_reserve,307,134,134,134,173
+CASIA_CMFD,quarantine,57,24,24,8,33
+COVERAGE,excluded,18,9,9,9,9
+COVERAGE,historical_external,182,91,91,88,91
+CoMoFoD,development,7650,153,31,19,3825
+CoMoFoD,excluded,50,1,1,1,25
+CoMoFoD,historical_test,300,6,3,3,150
+CoMoFoD,quarantine,2000,40,7,3,1000

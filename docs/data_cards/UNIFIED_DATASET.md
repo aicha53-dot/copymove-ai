@@ -1,0 +1,9 @@
+# Data Card · CopyMove Forensic AI V2
+
+Les [scènes contrôlées CoMoFoD](COMOFOD.md) servent de référence. Les [objets similaires COVERAGE](COVERAGE.md) servent à évaluer la généralisation. Les [familles CASIA CMFD](CASIA_CMFD.md) diversifient l’apprentissage et constituent une réserve distincte. Les publications, droits et limites propres à chaque corpus sont consignés dans les fiches liées. Conserver l’usage scientifique local et ne publier ni images ni masques sous licence.
+
+Sur 12 504 références attendues (10 000 + 200 + 2 304), le registre décrit 170 exclusions, y compris les quatre positifs absents. Le manifeste unifié contient 12 465 lignes dont 131 exclues. Les 39 autres références, écartées avant fusion, restent dans le registre. Les 12 334 lignes actives représentent 6 013 authentiques et 6 321 falsifications dans 1 079 composantes. Les 1 545 unions positives distinctes sont réutilisées lorsqu’une variante conserve la géométrie. Les doublons historiques restent dans leur partition initiale. Le contrôle des pixels et des empreintes perceptuelles est détaillé dans [l’audit](../finalisation/DATA_LEAKAGE_AUDIT.md).
+
+JPEG, PNG, TIFF et BMP décodés en RGB 8 bits. [Convention commune](../finalisation/MASK_CONVENTIONS.md) 0/1, [pipeline](../finalisation/PREPROCESSING_PIPELINE.md) à proportions conservées, [partitions](../finalisation/SPLIT_PROTOCOL_V2.md) avec validation commune. Le risque principal est d’apprendre la provenance, le format ou la résolution. Un résultat global ne suffit pas sans résultats par corpus, taille et conditions.
+
+Version locale unified_v2.csv SHA-256 a750d18c301ebc6d007b06219d4e3dad2fecae6ce7e383d127913e227da00201. Les valeurs NA sont intentionnelles lorsque les métadonnées manquent. L’application de référence et ses métriques sont celles de la phase précédente.

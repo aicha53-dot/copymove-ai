@@ -1,0 +1,159 @@
+dataset,transformation,degradation,degradation_level,n
+CASIA_CMFD,NA,NA,NA,1876
+COVERAGE,combination,NA,NA,20
+COVERAGE,free-form,NA,NA,14
+COVERAGE,illumination,NA,NA,13
+COVERAGE,rotation,NA,NA,16
+COVERAGE,scaling,NA,NA,14
+COVERAGE,translation,NA,NA,14
+COVERAGE,NA,NA,NA,91
+CoMoFoD,combination,BC,1.0,40
+CoMoFoD,combination,BC,2.0,40
+CoMoFoD,combination,BC,3.0,40
+CoMoFoD,combination,CA,1.0,40
+CoMoFoD,combination,CA,2.0,40
+CoMoFoD,combination,CA,3.0,40
+CoMoFoD,combination,CR,1.0,40
+CoMoFoD,combination,CR,2.0,40
+CoMoFoD,combination,CR,3.0,40
+CoMoFoD,combination,IB,1.0,40
+CoMoFoD,combination,IB,2.0,40
+CoMoFoD,combination,IB,3.0,40
+CoMoFoD,combination,JC,1.0,40
+CoMoFoD,combination,JC,2.0,40
+CoMoFoD,combination,JC,3.0,40
+CoMoFoD,combination,JC,4.0,40
+CoMoFoD,combination,JC,5.0,40
+CoMoFoD,combination,JC,6.0,40
+CoMoFoD,combination,JC,7.0,40
+CoMoFoD,combination,JC,8.0,40
+CoMoFoD,combination,JC,9.0,40
+CoMoFoD,combination,Noise (NA),1.0,40
+CoMoFoD,combination,Noise (NA),2.0,40
+CoMoFoD,combination,Noise (NA),3.0,40
+CoMoFoD,combination,NA,NA,40
+CoMoFoD,distortion,BC,1.0,40
+CoMoFoD,distortion,BC,2.0,40
+CoMoFoD,distortion,BC,3.0,40
+CoMoFoD,distortion,CA,1.0,40
+CoMoFoD,distortion,CA,2.0,40
+CoMoFoD,distortion,CA,3.0,40
+CoMoFoD,distortion,CR,1.0,40
+CoMoFoD,distortion,CR,2.0,40
+CoMoFoD,distortion,CR,3.0,40
+CoMoFoD,distortion,IB,1.0,40
+CoMoFoD,distortion,IB,2.0,40
+CoMoFoD,distortion,IB,3.0,40
+CoMoFoD,distortion,JC,1.0,40
+CoMoFoD,distortion,JC,2.0,40
+CoMoFoD,distortion,JC,3.0,40
+CoMoFoD,distortion,JC,4.0,40
+CoMoFoD,distortion,JC,5.0,40
+CoMoFoD,distortion,JC,6.0,40
+CoMoFoD,distortion,JC,7.0,40
+CoMoFoD,distortion,JC,8.0,40
+CoMoFoD,distortion,JC,9.0,40
+CoMoFoD,distortion,Noise (NA),1.0,40
+CoMoFoD,distortion,Noise (NA),2.0,40
+CoMoFoD,distortion,Noise (NA),3.0,40
+CoMoFoD,distortion,NA,NA,40
+CoMoFoD,rotation,BC,1.0,40
+CoMoFoD,rotation,BC,2.0,40
+CoMoFoD,rotation,BC,3.0,40
+CoMoFoD,rotation,CA,1.0,40
+CoMoFoD,rotation,CA,2.0,40
+CoMoFoD,rotation,CA,3.0,40
+CoMoFoD,rotation,CR,1.0,40
+CoMoFoD,rotation,CR,2.0,40
+CoMoFoD,rotation,CR,3.0,40
+CoMoFoD,rotation,IB,1.0,40
+CoMoFoD,rotation,IB,2.0,40
+CoMoFoD,rotation,IB,3.0,40
+CoMoFoD,rotation,JC,1.0,40
+CoMoFoD,rotation,JC,2.0,40
+CoMoFoD,rotation,JC,3.0,40
+CoMoFoD,rotation,JC,4.0,40
+CoMoFoD,rotation,JC,5.0,40
+CoMoFoD,rotation,JC,6.0,40
+CoMoFoD,rotation,JC,7.0,40
+CoMoFoD,rotation,JC,8.0,40
+CoMoFoD,rotation,JC,9.0,40
+CoMoFoD,rotation,Noise (NA),1.0,40
+CoMoFoD,rotation,Noise (NA),2.0,40
+CoMoFoD,rotation,Noise (NA),3.0,40
+CoMoFoD,rotation,NA,NA,40
+CoMoFoD,scaling,BC,1.0,39
+CoMoFoD,scaling,BC,2.0,39
+CoMoFoD,scaling,BC,3.0,39
+CoMoFoD,scaling,CA,1.0,39
+CoMoFoD,scaling,CA,2.0,39
+CoMoFoD,scaling,CA,3.0,39
+CoMoFoD,scaling,CR,1.0,39
+CoMoFoD,scaling,CR,2.0,39
+CoMoFoD,scaling,CR,3.0,39
+CoMoFoD,scaling,IB,1.0,39
+CoMoFoD,scaling,IB,2.0,39
+CoMoFoD,scaling,IB,3.0,39
+CoMoFoD,scaling,JC,1.0,39
+CoMoFoD,scaling,JC,2.0,39
+CoMoFoD,scaling,JC,3.0,39
+CoMoFoD,scaling,JC,4.0,39
+CoMoFoD,scaling,JC,5.0,39
+CoMoFoD,scaling,JC,6.0,39
+CoMoFoD,scaling,JC,7.0,39
+CoMoFoD,scaling,JC,8.0,39
+CoMoFoD,scaling,JC,9.0,39
+CoMoFoD,scaling,Noise (NA),1.0,39
+CoMoFoD,scaling,Noise (NA),2.0,39
+CoMoFoD,scaling,Noise (NA),3.0,39
+CoMoFoD,scaling,NA,NA,39
+CoMoFoD,translation,BC,1.0,40
+CoMoFoD,translation,BC,2.0,40
+CoMoFoD,translation,BC,3.0,40
+CoMoFoD,translation,CA,1.0,40
+CoMoFoD,translation,CA,2.0,40
+CoMoFoD,translation,CA,3.0,40
+CoMoFoD,translation,CR,1.0,40
+CoMoFoD,translation,CR,2.0,40
+CoMoFoD,translation,CR,3.0,40
+CoMoFoD,translation,IB,1.0,40
+CoMoFoD,translation,IB,2.0,40
+CoMoFoD,translation,IB,3.0,40
+CoMoFoD,translation,JC,1.0,40
+CoMoFoD,translation,JC,2.0,40
+CoMoFoD,translation,JC,3.0,40
+CoMoFoD,translation,JC,4.0,40
+CoMoFoD,translation,JC,5.0,40
+CoMoFoD,translation,JC,6.0,40
+CoMoFoD,translation,JC,7.0,40
+CoMoFoD,translation,JC,8.0,40
+CoMoFoD,translation,JC,9.0,40
+CoMoFoD,translation,Noise (NA),1.0,40
+CoMoFoD,translation,Noise (NA),2.0,40
+CoMoFoD,translation,Noise (NA),3.0,40
+CoMoFoD,translation,NA,NA,40
+CoMoFoD,NA,BC,1.0,199
+CoMoFoD,NA,BC,2.0,199
+CoMoFoD,NA,BC,3.0,199
+CoMoFoD,NA,CA,1.0,199
+CoMoFoD,NA,CA,2.0,199
+CoMoFoD,NA,CA,3.0,199
+CoMoFoD,NA,CR,1.0,199
+CoMoFoD,NA,CR,2.0,199
+CoMoFoD,NA,CR,3.0,199
+CoMoFoD,NA,IB,1.0,199
+CoMoFoD,NA,IB,2.0,199
+CoMoFoD,NA,IB,3.0,199
+CoMoFoD,NA,JC,1.0,199
+CoMoFoD,NA,JC,2.0,199
+CoMoFoD,NA,JC,3.0,199
+CoMoFoD,NA,JC,4.0,199
+CoMoFoD,NA,JC,5.0,199
+CoMoFoD,NA,JC,6.0,199
+CoMoFoD,NA,JC,7.0,199
+CoMoFoD,NA,JC,8.0,199
+CoMoFoD,NA,JC,9.0,199
+CoMoFoD,NA,Noise (NA),1.0,199
+CoMoFoD,NA,Noise (NA),2.0,199
+CoMoFoD,NA,Noise (NA),3.0,199
+CoMoFoD,NA,NA,NA,199

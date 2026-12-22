@@ -1,0 +1,16 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "opencv": "5.1.0",
+  "python": "3.13.13",
+  "protocol": "2a9e651cce62636a1b651e4cfa2cf285d534d86100d0f101a7be950af71085a7",
+  "sift": "76849e568d3d719c2da954116199d105c1bb79207d3e43f068a6a78271a7d811",
+  "manifest_lock": "69624af946113ce18c29d3d26df8145aed03d061927165dea144472f757cb16a",
+  "code": {
+    "scripts/train_v5.py": "6915042bd9849877e552c3c56963aed6c746129e81be8f6eb6f6594c62d59cb6",
+    "src/dataset_v5.py": "196c4ab9c03da9ddb8ebbd9173d95c93fdb9f35b7a1d5aafdf94bf2cf0c26fe1",
+    "src/forensic_v3.py": "a3cc9726d45ad5f48fd4f0681cebcffb05178525ba8ab8b06064eb0d281dfbd2",
+    "src/dataset_v2.py": "d70f202f5938db86bb46b1764fca0d0ec01f3497e2717d29673e50bf0170a480",
+    "src/infer_v3.py": "e7d173e4ef25376f2a604cb42c07b8e47652daba15c594565f42c918a3e71d11"
+  }
+}

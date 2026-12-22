@@ -1,0 +1,41 @@
+{
+  "config": {
+    "mode": "median",
+    "size": 256,
+    "seed": 42,
+    "batch": 8,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "epochs": 8,
+    "scheduler": "cosine per update",
+    "patience": 3,
+    "min_delta": 0.001,
+    "minimum_epochs": 4,
+    "flip": 0.5,
+    "kind": "dice",
+    "classification_weight": 0.5,
+    "precision": "FP32",
+    "tag": "M4_fold3",
+    "fold": 3,
+    "similarity": true,
+    "model": "M4",
+    "manifests": {
+      "fit": "596c59df27de9037fb15b8bf583b8282140a84a7b6205b53572c24bd3d827c7b",
+      "calibration": "ab00bca59f01a8c72642d8cca4c399b42126dec4c4b6c9848e8690d19fcc832e"
+    }
+  },
+  "best_epoch": 6,
+  "best_loss": 1.6158463954925537,
+  "epochs": 8,
+  "admissible": false,
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "stop": "budget",
+  "sha256": "df2032eaa31bef78cb79be5e92d99a24cb98c183f9398c88389eed337daac94e",
+  "path": "results/training_v5/M4_fold3/best.pt",
+  "seconds": 93.97036040003877,
+  "peak_MiB": 876.79443359375
+}

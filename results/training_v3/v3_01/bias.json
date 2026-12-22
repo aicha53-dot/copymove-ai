@@ -1,0 +1,12 @@
+{
+  "records": 1876,
+  "tiff_accuracy": 0.8795309168443497,
+  "tiff_balanced_accuracy": 0.8944911297852474,
+  "jpeg_n": 1011,
+  "jpeg_accuracy": 0.7764589515331355,
+  "jpeg_balanced_accuracy": 0.5,
+  "jpeg_q85": 85,
+  "seed": 42,
+  "probability": 0.5,
+  "training": false
+}

@@ -1,0 +1,265 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "opencv": "5.1.0",
+  "python": "3.13.13",
+  "protocol": "2a9e651cce62636a1b651e4cfa2cf285d534d86100d0f101a7be950af71085a7",
+  "sift": "76849e568d3d719c2da954116199d105c1bb79207d3e43f068a6a78271a7d811",
+  "manifest_lock": "69624af946113ce18c29d3d26df8145aed03d061927165dea144472f757cb16a",
+  "code": {
+    "scripts/train_v5.py": "6915042bd9849877e552c3c56963aed6c746129e81be8f6eb6f6594c62d59cb6",
+    "src/dataset_v5.py": "196c4ab9c03da9ddb8ebbd9173d95c93fdb9f35b7a1d5aafdf94bf2cf0c26fe1",
+    "src/forensic_v3.py": "a3cc9726d45ad5f48fd4f0681cebcffb05178525ba8ab8b06064eb0d281dfbd2",
+    "src/dataset_v2.py": "d70f202f5938db86bb46b1764fca0d0ec01f3497e2717d29673e50bf0170a480",
+    "src/infer_v3.py": "e7d173e4ef25376f2a604cb42c07b8e47652daba15c594565f42c918a3e71d11"
+  },
+  "runs": [
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M2_fold1",
+        "fold": 1,
+        "similarity": false,
+        "model": "M2",
+        "manifests": {
+          "fit": "c58d3d9c6ad38d51b4042e558e7bbf9271460fee2ccc415d0fa7c23271cf3ff9",
+          "calibration": "1932bd42cbc05ccb62bf87e0d13e018fbfafe86464a0bbcb678c4674af3710bc"
+        }
+      },
+      "best_epoch": 5,
+      "best_loss": 1.5952752828598022,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "patience",
+      "sha256": "f79401f8d772a85951952808efcdabf4beaff3168775ec9539f1047b6b714abe",
+      "path": "results/training_v5/M2_fold1/best.pt",
+      "seconds": 38.35984400002053,
+      "peak_MiB": 872.9521484375
+    },
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M4_fold1",
+        "fold": 1,
+        "similarity": true,
+        "model": "M4",
+        "manifests": {
+          "fit": "c58d3d9c6ad38d51b4042e558e7bbf9271460fee2ccc415d0fa7c23271cf3ff9",
+          "calibration": "1932bd42cbc05ccb62bf87e0d13e018fbfafe86464a0bbcb678c4674af3710bc"
+        }
+      },
+      "best_epoch": 5,
+      "best_loss": 1.6760435104370117,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "patience",
+      "sha256": "e73f977687e2976ec8da8b8367d0fa2a768798dd4f02f6a2ea983a6b38c7fb02",
+      "path": "results/training_v5/M4_fold1/best.pt",
+      "seconds": 43.23832709999988,
+      "peak_MiB": 880.61279296875
+    },
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M2_fold2",
+        "fold": 2,
+        "similarity": false,
+        "model": "M2",
+        "manifests": {
+          "fit": "dd9a1d67dd9bd4b42466ef1d9fb57c7103d99fee9abc92f8c68b08fe252cc8cf",
+          "calibration": "754f0cb6ecb3c1becc148eefba985befc94cec79bfad19746fa4f3577d63605b"
+        }
+      },
+      "best_epoch": 6,
+      "best_loss": 1.6232892274856567,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "budget",
+      "sha256": "a928ed52a76abae4cb28528f089fc90253bd8d8a35c7d32af74e09626c1645c7",
+      "path": "results/training_v5/M2_fold2/best.pt",
+      "seconds": 47.07637760002399,
+      "peak_MiB": 882.1376953125
+    },
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M4_fold2",
+        "fold": 2,
+        "similarity": true,
+        "model": "M4",
+        "manifests": {
+          "fit": "dd9a1d67dd9bd4b42466ef1d9fb57c7103d99fee9abc92f8c68b08fe252cc8cf",
+          "calibration": "754f0cb6ecb3c1becc148eefba985befc94cec79bfad19746fa4f3577d63605b"
+        }
+      },
+      "best_epoch": 6,
+      "best_loss": 1.6588951349258423,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "budget",
+      "sha256": "eaec81526833e158b7add14f31727207c3a5167bcdea4bc006ae65e5221a393b",
+      "path": "results/training_v5/M4_fold2/best.pt",
+      "seconds": 65.20490130002145,
+      "peak_MiB": 889.79833984375
+    },
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M2_fold3",
+        "fold": 3,
+        "similarity": false,
+        "model": "M2",
+        "manifests": {
+          "fit": "596c59df27de9037fb15b8bf583b8282140a84a7b6205b53572c24bd3d827c7b",
+          "calibration": "ab00bca59f01a8c72642d8cca4c399b42126dec4c4b6c9848e8690d19fcc832e"
+        }
+      },
+      "best_epoch": 6,
+      "best_loss": 1.5784211158752441,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "budget",
+      "sha256": "cb05a461eb58500c7c48df82f5071bf87287416f11d7c40e201d20a251262436",
+      "path": "results/training_v5/M2_fold3/best.pt",
+      "seconds": 68.68059259996517,
+      "peak_MiB": 869.1337890625
+    },
+    {
+      "config": {
+        "mode": "median",
+        "size": 256,
+        "seed": 42,
+        "batch": 8,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "AdamW",
+        "epochs": 8,
+        "scheduler": "cosine per update",
+        "patience": 3,
+        "min_delta": 0.001,
+        "minimum_epochs": 4,
+        "flip": 0.5,
+        "kind": "dice",
+        "classification_weight": 0.5,
+        "precision": "FP32",
+        "tag": "M4_fold3",
+        "fold": 3,
+        "similarity": true,
+        "model": "M4",
+        "manifests": {
+          "fit": "596c59df27de9037fb15b8bf583b8282140a84a7b6205b53572c24bd3d827c7b",
+          "calibration": "ab00bca59f01a8c72642d8cca4c399b42126dec4c4b6c9848e8690d19fcc832e"
+        }
+      },
+      "best_epoch": 6,
+      "best_loss": 1.6158463954925537,
+      "epochs": 8,
+      "admissible": false,
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "stop": "budget",
+      "sha256": "df2032eaa31bef78cb79be5e92d99a24cb98c183f9398c88389eed337daac94e",
+      "path": "results/training_v5/M4_fold3/best.pt",
+      "seconds": 93.97036040003877,
+      "peak_MiB": 876.79443359375
+    }
+  ],
+  "seconds": 364.7758035999723
+}

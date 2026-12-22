@@ -1,0 +1,24 @@
+{
+  "comofod": "data/raw/comofod/CoMoFoD_small_v2",
+  "coverage": "data/raw/coverage",
+  "casia": "data/raw/v2",
+  "output": "data/processed/v2",
+  "audit": "results/data_audit",
+  "eda": "results/eda",
+  "seed": 42,
+  "casia_reserve": 0.15,
+  "dhash_distance": 5,
+  "phash_distance": 6,
+  "preprocessing": {
+    "size": 256,
+    "modes": [
+      "rgb",
+      "clahe",
+      "gaussian",
+      "median",
+      "bilateral",
+      "nlm"
+    ],
+    "train_flip": 0.5
+  }
+}

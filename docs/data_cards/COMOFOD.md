@@ -1,0 +1,9 @@
+# Data Card · CoMoFoD Small V2
+
+**Rôle.** Corpus principal de développement, validation et test historique. [Source et nomenclature](https://www.vcl.fer.hr/comofod/comofod.html). Tralić, Župančić, Grgić et Grgić, *CoMoFoD – New Database for Copy-Move Forgery Detection*, ELMAR 2013. [Conditions de diffusion](https://www.vcl.fer.hr/comofod/download.html) pour recherche scientifique uniquement, citation requise, sans modification des originaux ni redistribution.
+
+**Inventaire.** 200 groupes attendus et observés. 5 000 originaux ou variantes O et 5 000 falsifications ou variantes F, 200 M et 200 B, 2 TXT et 1 RAR, soit 10 403 fichiers. 6 800 PNG et 3 600 JPEG, 512 × 512, couleurs 8 bits avec alpha sur certains PNG. Chaque classe comporte 200 bases et 4 800 vues dégradées. Cinq familles géométriques de 40 groupes avant exclusions, traduction spatiale (translation), rotation, échelle, distorsion, combinaison. Le readme fournit les paramètres bruts par identifiant. Les codes JC, IB, NA, BC, CR et CA indiquent JPEG, flou, bruit ajouté, luminosité, réduction des couleurs et contraste.
+
+**Traitement.** B blanc sur noir fournit l’union d’évaluation. M reste un support de comparaison. Les originaux ont une cible nulle. C099 écarté sans correction spéculative, soit 50 images. 4 975 images de chaque classe admises, 199 unions uniques. 157 groupes train, 18 validation et 24 test. 28, 6 et 7 scènes regroupées respectivement. Les mêmes masques sont conservés pour les variantes photométriques. Nombreux doublons de fond ou d’images, 6 826 empreintes de pixels actives. Le nombre de scènes est bien inférieur au nombre de fichiers. Limites sur les petites surfaces et les textures lisses.
+
+**Version.** RAR local SHA-256 6ea6a5e9788f02838f5992cb192b9404f5c64e1980551c31985f4afd87d401e9. Manifeste comofod_v2.csv, SHA-256 8ee26b81abce12b779ed7ca5dd42c5acba5c2a5689474501a38720c8e37acbf2.

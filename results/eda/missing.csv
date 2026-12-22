@@ -1,0 +1,4 @@
+dataset,sample_id,image_path,label,original_id,group_id,scene_id,split,variant,transformation,degradation,degradation_level,annotation_status,exclusion_reason,provenance,geometry,width,height,image_format,channels,depth,bytes,image_sha256,pixel_hash,dhash,phash,brightness,contrast,entropy,laplacian_var,noise_proxy,edge_density,texture,region_texture,mask_union_path,mask_sha256,mask_pixels,mask_area_ratio,components,smallest_component,mask_convention,mask_source_path,mask_destination_path,source_pixels,destination_pixels
+CASIA_CMFD,0,0,0,0,0,0,0,0,1876,1876,1876,0,1876,0,1876,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,805,0,0,0,0,0,0,0,805,805,805,805
+COVERAGE,0,0,0,0,0,0,0,0,91,182,182,0,182,0,182,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,91,0,0,0,0,0,0,0,91,91,91,91
+CoMoFoD,0,0,0,0,0,0,0,0,4975,398,398,0,9950,0,4975,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4975,0,0,0,0,0,0,0,9950,9950,9950,9950

@@ -1,0 +1,17 @@
+dataset,old_split,split,rows,pairs,old_scenes,components,positives
+CASIA_CMFD,excluded,excluded,63,28,28,28,35
+CASIA_CMFD,reserve,historical_reserve,307,134,134,134,173
+CASIA_CMFD,reserve,quarantine,19,8,8,8,11
+CASIA_CMFD,train,auxiliary,1838,789,789,780,1049
+CASIA_CMFD,train,quarantine,38,16,16,8,22
+COVERAGE,excluded,excluded,18,9,9,9,9
+COVERAGE,external,historical_external,182,91,91,88,91
+CoMoFoD,excluded,excluded,50,1,1,1,25
+CoMoFoD,robustness,historical_test,288,6,3,3,144
+CoMoFoD,robustness,quarantine,864,18,4,3,432
+CoMoFoD,test,historical_test,12,6,3,3,6
+CoMoFoD,test,quarantine,36,18,4,3,18
+CoMoFoD,train,development,6850,137,26,19,3425
+CoMoFoD,train,quarantine,1000,20,2,2,500
+CoMoFoD,val,development,800,16,5,4,400
+CoMoFoD,val,quarantine,100,2,1,1,50

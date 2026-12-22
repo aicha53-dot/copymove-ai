@@ -13,3 +13,13 @@ data/processed/
 .env
 
 results/inference/
+
+docs/references/
+
+# Phase 2 local data and licensed example panels
+results/eda/figures/local_*.png
+results/data_audit/private/
+
+# Phase 3 private checkpoints and validation images
+results/training_v3/**/private/
+results/training_v3/**/*.pt.tmp

@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import cv2
 from PIL import Image, UnidentifiedImageError
 from fastapi import FastAPI, HTTPException, Request
+from typing import Literal
+from app import analysis_v2 as v2
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -18,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 16_000_000
 FORMATS = {'PNG': '.png', 'JPEG': '.jpg', 'TIFF': '.tif', 'BMP': '.bmp'}
-app = FastAPI(title='CopyMove Forensic AI', version='1.0.0', description='Prototype académique local. Score non probabiliste.')
+app = FastAPI(title='CopyMove Forensic AI', version='2.0.0', description='Prototype académique local. Score non probabiliste.')
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost', '127.0.0.1', '[::1]'])
 logger = logging.getLogger(__name__)
 
@@ -45,7 +47,7 @@ def interface():
 def health():
     if not CONFIG.is_file():
         raise HTTPException(503, 'Configuration SIFT absente.')
-    return {'status': 'ok', 'model': 'SIFT + RANSAC'}
+    return {'status': 'ok', 'model': 'SIFT + RANSAC', 'unet_files_present': v2.unet_available(ROOT)}
 
 
 def png64(img):
@@ -55,7 +57,7 @@ def png64(img):
     return base64.b64encode(encoded.tobytes()).decode('ascii')
 
 
-def analyse_bytes(data):
+def analyse_bytes(data, model="sift", details=False):
     # Valider le contenu réel, la taille et l'absence de plusieurs images/pages.
     try:
         with Image.open(io.BytesIO(data)) as img:
@@ -82,14 +84,24 @@ def analyse_bytes(data):
         with TemporaryDirectory(prefix='copymove_') as directory:
             path = Path(directory) / ('image' + FORMATS[fmt])
             path.write_bytes(data)
-            rapport, mask, overlay = analyse_image(path)
             original = cv2.imread(str(path), cv2.IMREAD_COLOR)
             if original is None:
                 raise HTTPException(400, 'Image non décodable par OpenCV.')
-            rapport['image'] = 'image' + FORMATS[fmt]
-            return {'report': rapport, 'original_png': png64(original),
-                    'mask_png': png64(mask * 255),
-                    'overlay_png': png64(cv2.cvtColor(overlay, cv2.COLOR_RGB2BGR))}
+            rgb = cv2.cvtColor(original, cv2.COLOR_BGR2RGB)
+            results = []
+            if model in ('sift', 'compare'):
+                rapport, mask, overlay = analyse_image(path)
+                results.append(v2.pack(rapport, mask, overlay, png64))
+            if model in ('unet', 'compare'):
+                if not v2.unet_available(ROOT):
+                    raise HTTPException(503, 'Poids ou configuration U-Net absents. Utiliser SIFT ou restaurer les fichiers locaux.')
+                results.append(v2.pack(*v2.analyse_unet(rgb, ROOT), png64))
+            payload = {**results[0], 'original_png': png64(original), 'models': results}
+            if details:
+                payload['preprocessing'] = v2.previews(rgb, png64)
+                if model in ('sift', 'compare'):
+                    payload['explanation'] = v2.explain_sift(rgb, CONFIG, png64, results[0]['report'])
+            return payload
     except HTTPException:
         raise
     except ValueError:
@@ -99,7 +111,7 @@ def analyse_bytes(data):
         raise HTTPException(500, 'Analyse indisponible. Vérifier la configuration locale.')
 
 @app.post('/api/analyze', openapi_extra={'requestBody': {'required': True, 'content': {'application/octet-stream': {'schema': {'type': 'string', 'format': 'binary'}}}}})
-async def analyze(request: Request):
+async def analyze(request: Request, model: Literal["sift", "unet", "compare"] = "sift", details: bool = False):
     if request.headers.get('content-type', '').split(';')[0].strip().lower() != 'application/octet-stream':
         raise HTTPException(415, 'Envoyer les octets de l’image (application/octet-stream).')
     data = bytearray()
@@ -109,7 +121,7 @@ async def analyze(request: Request):
         data.extend(chunk)
     if not data:
         raise HTTPException(400, 'Fichier vide.')
-    return await run_in_threadpool(analyse_bytes, bytes(data))
+    return await run_in_threadpool(analyse_bytes, bytes(data), model, details)
 
 @app.get('/api/metrics')
 def metrics():
@@ -118,3 +130,7 @@ def metrics():
         raise HTTPException(404, 'Résultats expérimentaux absents.')
     with path.open(encoding='utf-8-sig', newline='') as f:
         return {'rows': list(csv.DictReader(f))}
+
+@app.get('/api/science')
+def science():
+    return v2.science(ROOT)

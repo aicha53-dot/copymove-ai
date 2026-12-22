@@ -1,0 +1,11 @@
+dataset,split,groups,scenes,rows,positives
+CASIA_CMFD,excluded,28,28,63,35
+CASIA_CMFD,reserve,142,142,326,184
+CASIA_CMFD,train,805,805,1876,1071
+COVERAGE,excluded,9,9,18,9
+COVERAGE,external,91,91,182,91
+CoMoFoD,excluded,1,1,50,25
+CoMoFoD,robustness,24,7,1152,576
+CoMoFoD,test,24,7,48,24
+CoMoFoD,train,157,28,7850,3925
+CoMoFoD,val,18,6,900,450

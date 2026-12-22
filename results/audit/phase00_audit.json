@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-14",
+  "phase": 0,
+  "decision": "GO_CONDITIONAL",
+  "branch": "main",
+  "head": "6f6dcf0d62fb805f84433347787f16f1ea23041f",
+  "dirty": [
+    " M app/api.py",
+    " M app/index.html",
+    " M notebooks/05_SIFT_RANSAC.ipynb",
+    "?? app/analysis_v2.py",
+    "?? docs/application_v2.md",
+    "?? tests/test_v2.py"
+  ],
+  "python": "3.13.13",
+  "torch": "2.11.0+cpu",
+  "cuda": false,
+  "gpu": "RTX 3070 Laptop 610.47",
+  "tests": {
+    "sandbox": "TEMP denied, 3 failures 7 errors",
+    "windows_passed": 20,
+    "seconds": 17.643
+  },
+  "http": {
+    "get200": [
+      "/",
+      "/api/health",
+      "/api/metrics",
+      "/api/science"
+    ],
+    "compare200_SIFT_UNet": {
+      "001_F": [
+        48,
+        0.991538465
+      ],
+      "001_O": [
+        30,
+        0.970181704
+      ]
+    }
+  },
+  "versions": {
+    "fastapi": "0.168.0",
+    "uvicorn": "0.47.0",
+    "pillow": "12.2.0",
+    "httpx": "0.28.1",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "ipykernel": "7.2.0",
+    "jupyterlab": "4.6.4",
+    "notebook": "7.6.3",
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "scikit-image": null,
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "opencv-python": "4.13.0.92",
+    "tqdm": "4.67.3",
+    "pyyaml": "6.0.3"
+  },
+  "files": {
+    "casia_cmfd": {
+      "total": 5123,
+      "extensions": {
+        ".png": 5123
+      }
+    },
+    "comofod": {
+      "total": 10403,
+      "extensions": {
+        ".rar": 1,
+        ".png": 6800,
+        ".jpg": 3600,
+        ".txt": 2
+      }
+    },
+    "coverage": {
+      "total": 505,
+      "extensions": {
+        ".txt": 1,
+        ".tif": 500,
+        ".mat": 4
+      }
+    }
+  },
+  "prefix": {
+    "Tp_D": 1828,
+    "Tp_S": 3295
+  },
+  "splits": [
+    {
+      "dataset": "COVERAGE",
+      "split": "excluded",
+      "rows": 9,
+      "groups": 9,
+      "scenes": 9,
+      "positive": 0
+    },
+    {
+      "dataset": "COVERAGE",
+      "split": "external",
+      "rows": 182,
+      "groups": 91,
+      "scenes": 91,
+      "positive": 91
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "excluded",
+      "rows": 25,
+      "groups": 1,
+      "scenes": 1,
+      "positive": 0
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "test",
+      "rows": 1200,
+      "groups": 24,
+      "scenes": 7,
+      "positive": 600
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "train",
+      "rows": 7850,
+      "groups": 157,
+      "scenes": 28,
+      "positive": 3925
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "val",
+      "rows": 900,
+      "groups": 18,
+      "scenes": 6,
+      "positive": 450
+    }
+  ],
+  "cross_split": {
+    "group": 0,
+    "scene": 0,
+    "image": 0,
+    "pixel_hash": 0,
+    "sha256": 0,
+    "dhash": 0
+  },
+  "sha256": {
+    "data/processed/manifest.csv": "609bde50515c6e2cdb5c472c2dbc48c9aead4ae1acd528539a3cc7cbd4892229",
+    "models/unet_rgb.pth": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+    "data/raw/comofod/comofod_small.rar": "6ea6a5e9788f02838f5992cb192b9404f5c64e1980551c31985f4afd87d401e9"
+  },
+  "metrics": [
+    {
+      "modele": "U-Net RGB",
+      "dataset": "internal",
+      "n": 48.0,
+      "accuracy": 0.5625,
+      "precision": 0.8,
+      "recall": 0.1666666667,
+      "f1": 0.275862069,
+      "roc_auc": 0.5486111111,
+      "dice": 0.0587037075,
+      "iou": 0.0315723306,
+      "fp_pixel_ratio": 0.0071640015,
+      "median_latency_ms": 6.2736999826,
+      "tn": 23,
+      "fp": 1,
+      "fn": 20,
+      "tp": 4
+    },
+    {
+      "modele": "U-Net RGB",
+      "dataset": "robustness",
+      "n": 1152.0,
+      "accuracy": 0.5321180556,
+      "precision": 0.5852534562,
+      "recall": 0.2204861111,
+      "f1": 0.3203026482,
+      "roc_auc": 0.5528428819,
+      "dice": 0.0560960329,
+      "iou": 0.03027216,
+      "fp_pixel_ratio": 0.0068362753,
+      "median_latency_ms": 6.8949999986,
+      "tn": 486,
+      "fp": 90,
+      "fn": 449,
+      "tp": 127
+    },
+    {
+      "modele": "U-Net RGB",
+      "dataset": "external",
+      "n": 182.0,
+      "accuracy": 0.5054945055,
+      "precision": 0.5038167939,
+      "recall": 0.7252747253,
+      "f1": 0.5945945946,
+      "roc_auc": 0.4954111822,
+      "dice": null,
+      "iou": null,
+      "fp_pixel_ratio": 0.0237643587,
+      "median_latency_ms": 6.6735500004,
+      "tn": 26,
+      "fp": 65,
+      "fn": 25,
+      "tp": 66
+    },
+    {
+      "modele": "SIFT + RANSAC",
+      "dataset": "internal",
+      "n": 48.0,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.625,
+      "f1": 0.5555555556,
+      "roc_auc": 0.5711805556,
+      "dice": 0.1916211413,
+      "iou": 0.144443187,
+      "fp_pixel_ratio": 0.0209164619,
+      "median_latency_ms": 83.7615499913,
+      "tn": 9,
+      "fp": 15,
+      "fn": 9,
+      "tp": 15
+    },
+    {
+      "modele": "SIFT + RANSAC",
+      "dataset": "robustness",
+      "n": 1152.0,
+      "accuracy": 0.5052083333,
+      "precision": 0.5045180723,
+      "recall": 0.5815972222,
+      "f1": 0.5403225806,
+      "roc_auc": 0.5504090109,
+      "dice": 0.1826408832,
+      "iou": 0.1362124785,
+      "fp_pixel_ratio": 0.0199689137,
+      "median_latency_ms": 85.9013500158,
+      "tn": 247,
+      "fp": 329,
+      "fn": 241,
+      "tp": 335
+    },
+    {
+      "modele": "SIFT + RANSAC",
+      "dataset": "external",
+      "n": 182.0,
+      "accuracy": 0.5714285714,
+      "precision": 0.5430463576,
+      "recall": 0.9010989011,
+      "f1": 0.6776859504,
+      "roc_auc": 0.6964134766,
+      "dice": null,
+      "iou": null,
+      "fp_pixel_ratio": 0.0545395927,
+      "median_latency_ms": 46.2930500216,
+      "tn": 22,
+      "fp": 69,
+      "fn": 9,
+      "tp": 82
+    }
+  ],
+  "manifest_rows": 10166,
+  "image_hash_mismatch": [],
+  "dimension_mismatch": [],
+  "requirements": {
+    "VALIDÉ": 27,
+    "PARTIEL": 28,
+    "MANQUANT": 4,
+    "NON VÉRIFIABLE": 2
+  },
+  "limitations": [
+    "CASIA CMFD absent from manifest",
+    "COVERAGE localization disabled",
+    "browser workflow untested",
+    "Pillow version conflict",
+    "professor PDF unavailable"
+  ],
+  "excluded_coverage_pairs": [
+    41,
+    48,
+    55,
+    56,
+    57,
+    58,
+    59,
+    61,
+    95
+  ],
+  "casia_verified_pairs": 0,
+  "active_base_dhash_cross_pairs_le5": 0
+}

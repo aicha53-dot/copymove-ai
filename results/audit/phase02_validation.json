@@ -1,0 +1,426 @@
+{
+  "phase": 2,
+  "date": "2026-12-14",
+  "decision": "GO_CONDITIONAL",
+  "conditions": [
+    "CASIA reuse rights beyond academic research unconfirmed",
+    "CASIA file format bias",
+    "COVERAGE upstream identity unconfirmed"
+  ],
+  "head": "6f6dcf0d62fb805f84433347787f16f1ea23041f",
+  "phase3": false,
+  "trained": false,
+  "sources": [
+    {
+      "name": "BusterNetOnCASIA.ipynb",
+      "size": 2524731,
+      "sha256": "5a57750ac6717e07db73cab89100cc8bc998e03cdbf1d083357b816bec37f3bb"
+    },
+    {
+      "name": "CASIA2.0_revised.zip",
+      "size": 2672680418,
+      "sha256": "288655891ca7b74fffd7f45163fe3283d953d10e1b3a54fe6499369aac603a11"
+    },
+    {
+      "name": "GT_Mask.tar.gz",
+      "size": 1878252,
+      "sha256": "189d480cb30a5050f1d0c2f6d575f3173cbba8e06cec85a876bc18145d1907db"
+    },
+    {
+      "name": "negative_samples.ids",
+      "size": 17069,
+      "sha256": "638fd034f4733f231c47057af49bd3a74c74a388f004585a7de8ae7dcbaa5686"
+    },
+    {
+      "name": "negative_samples.unique.ids",
+      "size": 12883,
+      "sha256": "fbf68d322eed11e10243f2a82a6f4f0f77ae5ca36ccfbe591710613cb488711f"
+    },
+    {
+      "name": "positive_samples.ids",
+      "size": 48581,
+      "sha256": "849705e93319b9e20cdafc926fe15b3c1dd89bf869f686abea272fc2a0adf601"
+    },
+    {
+      "name": "ReadMe.md",
+      "size": 1741,
+      "sha256": "2ffe363e50b313c626f880bcce9674c1cfb2c9c5d4f246cdf8ef6be0e5400cdf"
+    },
+    {
+      "name": "revision.txt",
+      "size": 40,
+      "sha256": "3a16c6743a555c5873563995be388142e78c42c20977a10cfb6612ee21bfa3c6"
+    }
+  ],
+  "datasets": {
+    "CASIA_CMFD": {
+      "rows": 2202,
+      "positive": 1255,
+      "negative": 947,
+      "groups": 947,
+      "scenes": 947,
+      "distinct_positive_masks": 1255
+    },
+    "COVERAGE": {
+      "rows": 182,
+      "positive": 91,
+      "negative": 91,
+      "groups": 91,
+      "scenes": 91,
+      "distinct_positive_masks": 91
+    },
+    "CoMoFoD": {
+      "rows": 9950,
+      "positive": 4975,
+      "negative": 4975,
+      "groups": 199,
+      "scenes": 41,
+      "distinct_positive_masks": 199
+    }
+  },
+  "active": 12334,
+  "manifest_rows": {
+    "casia_v2.csv": 2265,
+    "comofod_v2.csv": 10000,
+    "coverage_v2.csv": 200,
+    "experiment_A.csv": 2198,
+    "experiment_B.csv": 4074,
+    "external.csv": 182,
+    "reserve.csv": 326,
+    "robustness.csv": 1152,
+    "test.csv": 48,
+    "unified_v2.csv": 12465,
+    "val.csv": 36
+  },
+  "sha256": {
+    "casia_v2.csv": "d14e62610840e8078b248e8172b9ac99ce38e210db06cf2960c7595667a86019",
+    "comofod_v2.csv": "8ee26b81abce12b779ed7ca5dd42c5acba5c2a5689474501a38720c8e37acbf2",
+    "coverage_v2.csv": "8834b4b0292e95d72a7e5728a17dd9fb7d8b111071f1ee71a130e8bd64fa0ede",
+    "experiment_A.csv": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+    "experiment_B.csv": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+    "external.csv": "04cda90a6764e4504e5af1055dcb87d9104fcc0e34f0933d1b2c3d4eb801d254",
+    "reserve.csv": "7bc2fe41853074aff4b871a19d2c48dec3355b8026820472ed792584be46e110",
+    "robustness.csv": "1b98d7c1e84b14e13df469bac4acd8b8721a02d03e1102b3a5ca87a22de397eb",
+    "test.csv": "862b3d02cb4e6bf2a01c3be3ceb19c6754d7eed8f43b9ffb510524f852bc41ce",
+    "unified_v2.csv": "a750d18c301ebc6d007b06219d4e3dad2fecae6ce7e383d127913e227da00201",
+    "val.csv": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9"
+  },
+  "partition_counts": [
+    {
+      "dataset": "CASIA_CMFD",
+      "split": "excluded",
+      "groups": 28,
+      "scenes": 28,
+      "rows": 63,
+      "positives": 35
+    },
+    {
+      "dataset": "CASIA_CMFD",
+      "split": "reserve",
+      "groups": 142,
+      "scenes": 142,
+      "rows": 326,
+      "positives": 184
+    },
+    {
+      "dataset": "CASIA_CMFD",
+      "split": "train",
+      "groups": 805,
+      "scenes": 805,
+      "rows": 1876,
+      "positives": 1071
+    },
+    {
+      "dataset": "COVERAGE",
+      "split": "excluded",
+      "groups": 9,
+      "scenes": 9,
+      "rows": 18,
+      "positives": 9
+    },
+    {
+      "dataset": "COVERAGE",
+      "split": "external",
+      "groups": 91,
+      "scenes": 91,
+      "rows": 182,
+      "positives": 91
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "excluded",
+      "groups": 1,
+      "scenes": 1,
+      "rows": 50,
+      "positives": 25
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "robustness",
+      "groups": 24,
+      "scenes": 7,
+      "rows": 1152,
+      "positives": 576
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "test",
+      "groups": 24,
+      "scenes": 7,
+      "rows": 48,
+      "positives": 24
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "train",
+      "groups": 157,
+      "scenes": 28,
+      "rows": 7850,
+      "positives": 3925
+    },
+    {
+      "dataset": "CoMoFoD",
+      "split": "val",
+      "groups": 18,
+      "scenes": 6,
+      "rows": 900,
+      "positives": 450
+    }
+  ],
+  "exclusions": {
+    "duplicate_CASIA": 63,
+    "C099_B_nonbinary": 50,
+    "mask_grid_mismatch": 18,
+    "no_accepted_positive": 16,
+    "ambiguous_target": 14,
+    "shape_or_decode": 5,
+    "id_missing_or_ambiguous": 4
+  },
+  "duplicate_pairs": {
+    "pixels": 5055,
+    "file": 4169,
+    "perceptual": 2016
+  },
+  "cross_partition_candidates": 0,
+  "integrity": {
+    "checked": 16082,
+    "changed": [],
+    "forbidden": [],
+    "authorized_additions": 8361
+  },
+  "tests": {
+    "cpu": {
+      "torch": "2.9.1+cpu",
+      "routes": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/metrics": 200,
+        "/api/science": 200
+      },
+      "cuda_available": false,
+      "images": {
+        "001_F.png": {
+          "max_abs": 0.0,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9915384650230408,
+          "api_score": 0.9915384650230408,
+          "decision": 1,
+          "sift": 48,
+          "post_status": 200
+        },
+        "001_O.png": {
+          "max_abs": 0.0,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9701817035675049,
+          "api_score": 0.9701817035675049,
+          "decision": 1,
+          "sift": 30,
+          "post_status": 200
+        }
+      },
+      "profile": "cpu",
+      "api_version": "2.0.0",
+      "checkpoint_sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+      "passed": [
+        "test_content_type",
+        "test_dimensions",
+        "test_empty",
+        "test_health",
+        "test_host",
+        "test_image",
+        "test_interface",
+        "test_invalid",
+        "test_origin",
+        "test_size",
+        "test_allowlist",
+        "test_batches",
+        "test_experiments",
+        "test_filters",
+        "test_legacy_compatibility",
+        "test_lock",
+        "test_masks",
+        "test_no_leak",
+        "test_partitions",
+        "test_raw_planes",
+        "test_real_training_batches",
+        "test_synchronization",
+        "test_train_only",
+        "test_reject_drift",
+        "test_roundoff",
+        "test_absente",
+        "test_equivalence_detecteur",
+        "test_illisible",
+        "test_uniforme",
+        "test_checkpoint_hash",
+        "test_details",
+        "test_missing_weights",
+        "test_science",
+        "test_unet_and_compare",
+        "test_unknown_model"
+      ],
+      "summary": "Ran 35 tests in 4.022s"
+    },
+    "gpu": {
+      "torch": "2.9.1+cu128",
+      "routes": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/metrics": 200,
+        "/api/science": 200
+      },
+      "cuda_available": true,
+      "images": {
+        "001_F.png": {
+          "max_abs": 1.8775463104248047e-06,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9915384650230408,
+          "api_score": 0.9915384650230408,
+          "decision": 1,
+          "sift": 48,
+          "post_status": 200
+        },
+        "001_O.png": {
+          "max_abs": 1.4901161193847656e-06,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9701817035675049,
+          "api_score": 0.9701817035675049,
+          "decision": 1,
+          "sift": 30,
+          "post_status": 200
+        }
+      },
+      "profile": "gpu",
+      "api_version": "2.0.0",
+      "checkpoint_sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+      "passed": [
+        "test_content_type",
+        "test_dimensions",
+        "test_empty",
+        "test_health",
+        "test_host",
+        "test_image",
+        "test_interface",
+        "test_invalid",
+        "test_origin",
+        "test_size",
+        "test_allowlist",
+        "test_batches",
+        "test_experiments",
+        "test_filters",
+        "test_legacy_compatibility",
+        "test_lock",
+        "test_masks",
+        "test_no_leak",
+        "test_partitions",
+        "test_raw_planes",
+        "test_real_training_batches",
+        "test_synchronization",
+        "test_train_only",
+        "test_reject_drift",
+        "test_roundoff",
+        "test_absente",
+        "test_equivalence_detecteur",
+        "test_illisible",
+        "test_uniforme",
+        "test_checkpoint_hash",
+        "test_details",
+        "test_missing_weights",
+        "test_science",
+        "test_unet_and_compare",
+        "test_unknown_model"
+      ],
+      "summary": "Ran 35 tests in 4.920s"
+    }
+  },
+  "loader": {
+    "num_workers": 0,
+    "mixed_batches": 6,
+    "batch_sizes_AB": [
+      4,
+      8
+    ],
+    "gpu_transfer": true
+  },
+  "requirements": {
+    "VALIDÉ": 39,
+    "PARTIEL": 21,
+    "MANQUANT": 1
+  },
+  "eda_base": [
+    {
+      "dataset": "CASIA_CMFD",
+      "brightness": 111.35965583817324,
+      "contrast": 56.31653994165271,
+      "entropy": 7.308492774367764,
+      "laplacian_var": 2196.9557689878225,
+      "noise_proxy": 3.200119834678217,
+      "texture": 25.197269619146645,
+      "edge_density": 0.1380501576417913,
+      "bytes": 594409.1764392324,
+      "width": 490.5682302771855,
+      "height": 375.5740938166312
+    },
+    {
+      "dataset": "COVERAGE",
+      "brightness": 116.21160798111742,
+      "contrast": 56.3195181812065,
+      "entropy": 7.302483845504101,
+      "laplacian_var": 1112.1111578469747,
+      "noise_proxy": 1.3889207946940456,
+      "texture": 16.143878804458367,
+      "edge_density": 0.0936718777470803,
+      "bytes": 751645.065934066,
+      "width": 468.61538461538464,
+      "height": 396.1868131868132
+    },
+    {
+      "dataset": "CoMoFoD",
+      "brightness": 131.46534202805717,
+      "contrast": 49.45539016496745,
+      "entropy": 7.16619528150351,
+      "laplacian_var": 1899.1439352754371,
+      "noise_proxy": 4.911583671146731,
+      "texture": 26.916958142764603,
+      "edge_density": 0.166786826435645,
+      "bytes": 512867.608040201,
+      "width": 512.0,
+      "height": 512.0
+    }
+  ],
+  "figures": [
+    "composition.png",
+    "degradations.png",
+    "dimensions.png",
+    "histograms.png",
+    "local_C099.png",
+    "local_coverage_mismatch.png",
+    "local_examples.png",
+    "local_hard.png",
+    "masks.png",
+    "quality.png"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "windows": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\aicha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "venv": false,
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "cuda": null,
+  "available": false,
+  "nvcc": null,
+  "gpu": "name, driver_version, memory.total [MiB]\r\nNVIDIA GeForce RTX 3070 Laptop GPU, 610.47, 8192 MiB",
+  "smi_cuda": "13.3",
+  "pip_check": "No broken requirements found.",
+  "versions": {
+    "streamlit": "1.56.0",
+    "pip": "26.3",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "pillow": "12.2.0",
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "opencv-python": "4.13.0.92",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "fastapi": "0.168.0",
+    "uvicorn": "0.47.0",
+    "httpx": "0.28.1",
+    "pyyaml": "6.0.3",
+    "tqdm": "4.67.3"
+  },
+  "pillow": [
+    "pillow<13,>=7.1.0"
+  ],
+  "backup": ".venv-backup-phase1\\20261214-061350",
+  "git": "M app/api.py\n M app/index.html\n M notebooks/05_SIFT_RANSAC.ipynb\n?? app/analysis_v2.py\n?? docs/application_v2.md\n?? docs/finalisation/CASIA_INTEGRATION_PLAN.md\n?? docs/finalisation/FINALIZATION_ROADMAP.md\n?? docs/finalisation/PHASE_00_AUDIT.md\n?? docs/finalisation/REQUIREMENTS_TRACEABILITY.md\n?? results/audit/phase00_audit.json\n?? tests/test_v2.py"
+}

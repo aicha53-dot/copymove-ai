@@ -1,0 +1,171 @@
+{
+  "phase": 1,
+  "date": "2026-12-14",
+  "decision": "GO",
+  "head": "6f6dcf0d62fb805f84433347787f16f1ea23041f",
+  "tests": {
+    "cpu": {
+      "historical": 20,
+      "new": 2,
+      "passed": 22,
+      "seconds": 0.789
+    },
+    "gpu": {
+      "historical": 20,
+      "new": 2,
+      "passed": 22,
+      "seconds": 1.546
+    }
+  },
+  "baseline": {
+    "train": 2198,
+    "validation": 36,
+    "test": 1200,
+    "predictions": {
+      "predictions_internal.csv": {
+        "n": 48,
+        "accuracy": 0.5625,
+        "f1": 0.27586206896551724,
+        "dice": 0.058703707451844084,
+        "iou": 0.03157233055382368,
+        "positives": 24
+      },
+      "predictions_robustness.csv": {
+        "n": 1152,
+        "accuracy": 0.5321180555555556,
+        "f1": 0.3203026481715006,
+        "dice": 0.05609603287681993,
+        "iou": 0.030272159979564523,
+        "positives": 576
+      },
+      "predictions_external.csv": {
+        "n": 182,
+        "accuracy": 0.5054945054945055,
+        "f1": 0.5945945945945946,
+        "dice": null,
+        "iou": null,
+        "positives": 91
+      },
+      "sift_predictions_internal.csv": {
+        "n": 48,
+        "accuracy": 0.5,
+        "f1": 0.5555555555555556,
+        "dice": 0.19162114133243033,
+        "iou": 0.14444318698715097,
+        "positives": 24
+      },
+      "sift_predictions_robustness.csv": {
+        "n": 1152,
+        "accuracy": 0.5052083333333334,
+        "f1": 0.5403225806451613,
+        "dice": 0.1826408832401185,
+        "iou": 0.1362124785229803,
+        "positives": 576
+      },
+      "sift_predictions_external.csv": {
+        "n": 182,
+        "accuracy": 0.5714285714285714,
+        "f1": 0.6776859504132231,
+        "dice": null,
+        "iou": null,
+        "positives": 91
+      }
+    }
+  },
+  "requirements": {
+    "VALIDÉ": 31,
+    "PARTIEL": 26,
+    "MANQUANT": 3,
+    "NON VÉRIFIABLE": 1
+  },
+  "browser": {
+    "name": "Brave",
+    "port": 18763,
+    "image": "001_F.png",
+    "mode": "compare",
+    "status": 200,
+    "sift": 48,
+    "unet": 0.9915,
+    "device": "cuda",
+    "exports_checked": false
+  },
+  "integrity": {
+    "files": 16082,
+    "changed": 0,
+    "added_in_protected_data": 0
+  },
+  "profiles": {
+    "cpu": {
+      "pip_check": "No broken requirements found.",
+      "api_version": "2.0.0",
+      "routes": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/metrics": 200,
+        "/api/science": 200
+      },
+      "images": {
+        "001_F.png": {
+          "max_abs": 0.0,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9915384650230408,
+          "api_score": 0.9915384650230408,
+          "decision": 1,
+          "sift": 48,
+          "post_status": 200
+        },
+        "001_O.png": {
+          "max_abs": 0.0,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9701817035675049,
+          "api_score": 0.9701817035675049,
+          "decision": 1,
+          "sift": 30,
+          "post_status": 200
+        }
+      },
+      "torch": "2.9.1+cpu",
+      "torchvision": "0.24.1+cpu",
+      "cuda_available": false
+    },
+    "gpu": {
+      "pip_check": "No broken requirements found.",
+      "api_version": "2.0.0",
+      "routes": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/metrics": 200,
+        "/api/science": 200
+      },
+      "images": {
+        "001_F.png": {
+          "max_abs": 1.8775463104248047e-06,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9915384650230408,
+          "api_score": 0.9915384650230408,
+          "decision": 1,
+          "sift": 48,
+          "post_status": 200
+        },
+        "001_O.png": {
+          "max_abs": 1.4901161193847656e-06,
+          "score_delta": 0.0,
+          "mask_flips": 0,
+          "cpu_score": 0.9701817035675049,
+          "api_score": 0.9701817035675049,
+          "decision": 1,
+          "sift": 30,
+          "post_status": 200
+        }
+      },
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "cuda_available": true
+    }
+  },
+  "freeze_recheck": true,
+  "phase2_started": false
+}

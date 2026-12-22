@@ -1,0 +1,19 @@
+{
+  "frozen": "84197322af75007b25617e5f84cdf81aba067f3205b4c6083cec779f3eec2079",
+  "script": "64aa67fc4e00f550c06dcf043554d2d16bae74e957a7cc57a1cdb305f61425a8",
+  "sift_source": "72aa463fb3a8143a87649892e81d5c8a65d19c21d6b59115e2265f1bc956ae0a",
+  "sift_config": {
+    "max_side": 512,
+    "nfeatures": 1800,
+    "min_distance": 18,
+    "ransac_px": 3.0,
+    "seed": 42,
+    "ratio": 0.9,
+    "image_threshold": 8,
+    "val_f1": 0.7083333333333334,
+    "val_dice": 0.26117381619734753,
+    "manifest_sha256": "609bde50515c6e2cdb5c472c2dbc48c9aead4ae1acd528539a3cc7cbd4892229",
+    "opencv_version": "5.1.0"
+  },
+  "opencv_threads": 4
+}

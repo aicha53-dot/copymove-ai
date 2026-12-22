@@ -1,0 +1,1233 @@
+{
+  "primary": "M4_42",
+  "secondary_control": "M4_42_jpeg85",
+  "selection": "Validation only; JPEG controls not eligible for primary selection. No reselection after tests.",
+  "manifests": {
+    "casia_v2.csv": "d14e62610840e8078b248e8172b9ac99ce38e210db06cf2960c7595667a86019",
+    "comofod_v2.csv": "8ee26b81abce12b779ed7ca5dd42c5acba5c2a5689474501a38720c8e37acbf2",
+    "coverage_v2.csv": "8834b4b0292e95d72a7e5728a17dd9fb7d8b111071f1ee71a130e8bd64fa0ede",
+    "experiment_A.csv": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+    "experiment_B.csv": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+    "external.csv": "04cda90a6764e4504e5af1055dcb87d9104fcc0e34f0933d1b2c3d4eb801d254",
+    "reserve.csv": "7bc2fe41853074aff4b871a19d2c48dec3355b8026820472ed792584be46e110",
+    "robustness.csv": "1b98d7c1e84b14e13df469bac4acd8b8721a02d03e1102b3a5ca87a22de397eb",
+    "test.csv": "862b3d02cb4e6bf2a01c3be3ceb19c6754d7eed8f43b9ffb510524f852bc41ce",
+    "unified_v2.csv": "a750d18c301ebc6d007b06219d4e3dad2fecae6ce7e383d127913e227da00201",
+    "val.csv": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9"
+  },
+  "models": {
+    "M0": {
+      "config": {
+        "image_threshold": 0.38536596298217773,
+        "pixel_threshold": 0.4,
+        "val_f1": 0.723404255319149,
+        "val_dice": 0.23988396222144256,
+        "mode": "rgb",
+        "checkpoint": "unet_rgb.pth",
+        "checkpoint_sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+        "size": 256,
+        "manifest_sha256": "609bde50515c6e2cdb5c472c2dbc48c9aead4ae1acd528539a3cc7cbd4892229",
+        "epoch": 11,
+        "training_parameters": {
+          "epochs_max": 25,
+          "batch_size": 4,
+          "patience": 5,
+          "learning_rate": 0.0001,
+          "seed": 42,
+          "train_variants": [
+            "BASE",
+            "JC5",
+            "NA2",
+            "IB2",
+            "BC2",
+            "CR2",
+            "CA2"
+          ],
+          "augmentation": "horizontal_flip_train_only"
+        }
+      },
+      "weights": "models\\unet_rgb.pth",
+      "sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4"
+    },
+    "M1": {
+      "config": {
+        "max_side": 512,
+        "nfeatures": 1800,
+        "min_distance": 18,
+        "ransac_px": 3.0,
+        "seed": 42,
+        "ratio": 0.9,
+        "image_threshold": 8,
+        "val_f1": 0.7083333333333334,
+        "val_dice": 0.26117381619734753,
+        "manifest_sha256": "609bde50515c6e2cdb5c472c2dbc48c9aead4ae1acd528539a3cc7cbd4892229",
+        "opencv_version": "5.1.0"
+      },
+      "config_sha256": "76849e568d3d719c2da954116199d105c1bb79207d3e43f068a6a78271a7d811"
+    },
+    "M2_42": {
+      "weights": "results/training_v3/v3_01/M2_42/best.pt",
+      "sha256": "977ebc11bb9615a8ce6eb228dc4ffec91bd037eac01495a22b66de1be6b9ed21",
+      "config": {
+        "tag": "M2_42",
+        "stage": "main",
+        "model": "M2",
+        "similarity": false,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        },
+        "manifest": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9"
+      },
+      "thresholds": [
+        0.55,
+        0.8
+      ],
+      "validation": {
+        "epoch": 5,
+        "updates": 1375,
+        "images_seen": 10990,
+        "loss": 0.7749587832797658,
+        "lr": 9.259748514523668e-05,
+        "image_threshold": 0.55,
+        "pixel_threshold": 0.8,
+        "seconds": 15.770759999999427,
+        "peak_mb": 1174.5791015625,
+        "tn": 6,
+        "fp": 12,
+        "fn": 3,
+        "tp": 15,
+        "accuracy": 0.5833333333333334,
+        "precision": 0.5555555555555556,
+        "recall": 0.8333333333333334,
+        "f1": 0.6666666666666666,
+        "fpr": 0.6666666666666666,
+        "fnr": 0.16666666666666666,
+        "balanced": 0.5833333333333334,
+        "roc_auc": 0.5308641975308641,
+        "pr_auc": 0.585590128968612,
+        "average_precision": 0.6000705423460841,
+        "auth_area": 0.01390944586859809,
+        "dice": 0.294143185270381,
+        "iou": 0.21960348603802463,
+        "pixel_precision": 0.27465850217782267,
+        "pixel_recall": 0.3237342816330423,
+        "micro_dice": 0.30188395572877513,
+        "micro_iou": 0.177775810285294,
+        "micro_pixel_precision": 0.31968598442169205,
+        "micro_pixel_recall": 0.2859599921123551,
+        "scene_dice": 0.22439668193147244,
+        "group_dice": 0.294143185270381,
+        "objective": 0.3442897034614708
+      }
+    },
+    "M3_42": {
+      "weights": "results/training_v3/v3_02_enriched/M3_42/best.pt",
+      "sha256": "555e6447ef46d49960172100dcaa36abadd8b940cca4346d1b688bddf1d015eb",
+      "config": {
+        "tag": "M3_42",
+        "stage": "main",
+        "model": "M3",
+        "similarity": false,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "B",
+        "manifest": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": false,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.6,
+        0.85
+      ],
+      "validation": {
+        "epoch": 7,
+        "updates": 1925,
+        "images_seen": 15386,
+        "loss": 1.2637872136722912,
+        "lr": 1.1418070123307004e-05,
+        "image_threshold": 0.6,
+        "pixel_threshold": 0.85,
+        "seconds": 9.34879479999654,
+        "peak_mb": 1897.34228515625,
+        "tn": 12,
+        "fp": 6,
+        "fn": 8,
+        "tp": 10,
+        "accuracy": 0.6111111111111112,
+        "precision": 0.625,
+        "recall": 0.5555555555555556,
+        "f1": 0.5882352941176471,
+        "fpr": 0.3333333333333333,
+        "fnr": 0.4444444444444444,
+        "balanced": 0.6111111111111112,
+        "roc_auc": 0.6018518518518519,
+        "pr_auc": 0.6334349481066698,
+        "average_precision": 0.6468420849513066,
+        "auth_area": 0.007959365844726562,
+        "dice": 0.2381428369786652,
+        "iou": 0.15038741343916567,
+        "pixel_precision": 0.28486831231077714,
+        "pixel_recall": 0.22483968849583164,
+        "micro_dice": 0.23308483399584107,
+        "micro_iou": 0.13191625635482968,
+        "micro_pixel_precision": 0.32888223552894214,
+        "micro_pixel_recall": 0.18050656208233826,
+        "scene_dice": 0.17834553710860787,
+        "group_dice": 0.2381428369786652,
+        "objective": 0.3449305257125442
+      }
+    },
+    "M4_42": {
+      "weights": "results/training_v3/v3_01/M4_42/best.pt",
+      "sha256": "1d8b7c14f055acaccc0511eaf83cdddea60594601d995e60d89f0e408a3c97e7",
+      "config": {
+        "tag": "M4_42",
+        "stage": "main",
+        "model": "M4",
+        "similarity": true,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        },
+        "manifest": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9"
+      },
+      "thresholds": [
+        0.2,
+        0.8
+      ],
+      "validation": {
+        "epoch": 4,
+        "updates": 1100,
+        "images_seen": 8792,
+        "loss": 0.9416159664500844,
+        "lr": 0.00015000000000000018,
+        "image_threshold": 0.2,
+        "pixel_threshold": 0.8,
+        "seconds": 17.1974579000007,
+        "peak_mb": 1186.732421875,
+        "tn": 5,
+        "fp": 13,
+        "fn": 0,
+        "tp": 18,
+        "accuracy": 0.6388888888888888,
+        "precision": 0.5806451612903226,
+        "recall": 1.0,
+        "f1": 0.7346938775510204,
+        "fpr": 0.7222222222222222,
+        "fnr": 0.0,
+        "balanced": 0.6388888888888888,
+        "roc_auc": 0.6265432098765433,
+        "pr_auc": 0.6009373317877901,
+        "average_precision": 0.6199740163301054,
+        "auth_area": 0.007062700059678819,
+        "dice": 0.25083736160920395,
+        "iou": 0.17238103493993004,
+        "pixel_precision": 0.27274901735725454,
+        "pixel_recall": 0.2609528693718296,
+        "micro_dice": 0.30105822029892,
+        "micro_iou": 0.17720337677015016,
+        "micro_pixel_precision": 0.4478609914958994,
+        "micro_pixel_recall": 0.226736925133104,
+        "scene_dice": 0.18165796764585038,
+        "group_dice": 0.25083736160920395,
+        "objective": 0.34690863512373205
+      }
+    },
+    "M5_42": {
+      "weights": "results/training_v3/v3_02_enriched/M5_42/best.pt",
+      "sha256": "1ddcfcc99c698f25ad0f656e9764a322c6a9bf9c7f9ac7c9f690b4b3f04df3b5",
+      "config": {
+        "tag": "M5_42",
+        "stage": "main",
+        "model": "M5",
+        "similarity": true,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "B",
+        "manifest": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": false,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.65,
+        0.7
+      ],
+      "validation": {
+        "epoch": 5,
+        "updates": 1375,
+        "images_seen": 10990,
+        "loss": 1.298532055941495,
+        "lr": 9.259748514523668e-05,
+        "image_threshold": 0.65,
+        "pixel_threshold": 0.7,
+        "seconds": 10.520071300001291,
+        "peak_mb": 1909.49560546875,
+        "tn": 10,
+        "fp": 8,
+        "fn": 6,
+        "tp": 12,
+        "accuracy": 0.6111111111111112,
+        "precision": 0.6,
+        "recall": 0.6666666666666666,
+        "f1": 0.631578947368421,
+        "fpr": 0.4444444444444444,
+        "fnr": 0.3333333333333333,
+        "balanced": 0.6111111111111112,
+        "roc_auc": 0.6574074074074074,
+        "pr_auc": 0.7102221444357466,
+        "average_precision": 0.7185182499698629,
+        "auth_area": 0.006443871392144097,
+        "dice": 0.1667935956661771,
+        "iou": 0.11019469186711799,
+        "pixel_precision": 0.168206507726819,
+        "pixel_recall": 0.17648019496293677,
+        "micro_dice": 0.1829818975128129,
+        "micro_iou": 0.10070449890528992,
+        "micro_pixel_precision": 0.34155762493637154,
+        "micro_pixel_recall": 0.12496439604741351,
+        "scene_dice": 0.10460273818060369,
+        "group_dice": 0.1667935956661771,
+        "objective": 0.30900860834998134
+      }
+    },
+    "M2_42_jpeg85": {
+      "weights": "results/training_v3/v3_02_enriched/M2_42_jpeg85/best.pt",
+      "sha256": "e45e382097a4b4f1db3113e7675544ac874157456c4a8fa1357ceda02f08c043",
+      "config": {
+        "tag": "M2_42_jpeg85",
+        "stage": "main",
+        "model": "M2",
+        "similarity": false,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "A",
+        "manifest": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": true,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.5,
+        0.7
+      ],
+      "validation": {
+        "epoch": 1,
+        "updates": 275,
+        "images_seen": 2198,
+        "loss": 1.7729963397979736,
+        "lr": 0.0002885819298766924,
+        "image_threshold": 0.5,
+        "pixel_threshold": 0.7,
+        "seconds": 10.56761700000061,
+        "peak_mb": 1312.20361328125,
+        "tn": 16,
+        "fp": 2,
+        "fn": 12,
+        "tp": 6,
+        "accuracy": 0.6111111111111112,
+        "precision": 0.75,
+        "recall": 0.3333333333333333,
+        "f1": 0.46153846153846156,
+        "fpr": 0.1111111111111111,
+        "fnr": 0.6666666666666666,
+        "balanced": 0.611111111111111,
+        "roc_auc": 0.5895061728395061,
+        "pr_auc": 0.5978763709956034,
+        "average_precision": 0.6165551804744978,
+        "auth_area": 0.010655721028645834,
+        "dice": 0.28065038127202674,
+        "iou": 0.19861856407353135,
+        "pixel_precision": 0.247527280527945,
+        "pixel_recall": 0.3474407997473537,
+        "micro_dice": 0.3164503819185533,
+        "micro_iou": 0.18796617487233694,
+        "micro_pixel_precision": 0.3696692871887215,
+        "micro_pixel_recall": 0.27662627900352754,
+        "scene_dice": 0.19421759197349,
+        "group_dice": 0.28065038127202674,
+        "objective": 0.3467410549772928
+      }
+    },
+    "M3_42_jpeg85": {
+      "weights": "results/training_v3/v3_02_enriched/M3_42_jpeg85/best.pt",
+      "sha256": "64c37fc44370a021797402e3fa14b6f252e958f2a46b425a3faeb5a5422fef17",
+      "config": {
+        "tag": "M3_42_jpeg85",
+        "stage": "main",
+        "model": "M3",
+        "similarity": false,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "B",
+        "manifest": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": true,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.5,
+        0.75
+      ],
+      "validation": {
+        "epoch": 6,
+        "updates": 1650,
+        "images_seen": 13188,
+        "loss": 1.29408934766596,
+        "lr": 4.3933982822017985e-05,
+        "image_threshold": 0.5,
+        "pixel_threshold": 0.75,
+        "seconds": 12.162758700003906,
+        "peak_mb": 1898.87109375,
+        "tn": 6,
+        "fp": 12,
+        "fn": 1,
+        "tp": 17,
+        "accuracy": 0.6388888888888888,
+        "precision": 0.5862068965517241,
+        "recall": 0.9444444444444444,
+        "f1": 0.723404255319149,
+        "fpr": 0.6666666666666666,
+        "fnr": 0.05555555555555555,
+        "balanced": 0.6388888888888888,
+        "roc_auc": 0.5524691358024691,
+        "pr_auc": 0.5662203698403865,
+        "average_precision": 0.5812012213831041,
+        "auth_area": 0.011415057712131076,
+        "dice": 0.10447011573414375,
+        "iou": 0.06134554235872706,
+        "pixel_precision": 0.07851157733100603,
+        "pixel_recall": 0.16587682044150834,
+        "micro_dice": 0.1517519434200147,
+        "micro_iou": 0.08210583145469004,
+        "micro_pixel_precision": 0.19730359929171268,
+        "micro_pixel_recall": 0.12328827151026489,
+        "scene_dice": 0.08110441308038434,
+        "group_dice": 0.10447011573414375,
+        "objective": 0.2783208406508868
+      }
+    },
+    "M4_42_jpeg85": {
+      "weights": "results/training_v3/v3_02_enriched/M4_42_jpeg85/best.pt",
+      "sha256": "df67ae5d417ab07457a87533be341250c96ec13112f1371f51e60ff8591fdea6",
+      "config": {
+        "tag": "M4_42_jpeg85",
+        "stage": "main",
+        "model": "M4",
+        "similarity": true,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "A",
+        "manifest": "4eb33693e35f83a1748a5e495b8e95ad1c4c2c0a30d38093026435bfe70b4fb3",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": true,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.65,
+        0.65
+      ],
+      "validation": {
+        "epoch": 4,
+        "updates": 1100,
+        "images_seen": 8792,
+        "loss": 0.9575026789578525,
+        "lr": 0.00015000000000000018,
+        "image_threshold": 0.65,
+        "pixel_threshold": 0.65,
+        "seconds": 12.27749500000209,
+        "peak_mb": 1324.35693359375,
+        "tn": 6,
+        "fp": 12,
+        "fn": 1,
+        "tp": 17,
+        "accuracy": 0.6388888888888888,
+        "precision": 0.5862068965517241,
+        "recall": 0.9444444444444444,
+        "f1": 0.723404255319149,
+        "fpr": 0.6666666666666666,
+        "fnr": 0.05555555555555555,
+        "balanced": 0.6388888888888888,
+        "roc_auc": 0.5401234567901235,
+        "pr_auc": 0.5300738853483418,
+        "average_precision": 0.5491332455283916,
+        "auth_area": 0.010965559217664931,
+        "dice": 0.300883072504978,
+        "iou": 0.20899881055566083,
+        "pixel_precision": 0.30549541000127023,
+        "pixel_recall": 0.30515719788312023,
+        "micro_dice": 0.30765878077389003,
+        "micro_iou": 0.18179476885552617,
+        "micro_pixel_precision": 0.37074225689348883,
+        "micro_pixel_recall": 0.2629214960233124,
+        "scene_dice": 0.2282580183164394,
+        "group_dice": 0.300883072504978,
+        "objective": 0.37661721873519716
+      }
+    },
+    "M5_42_jpeg85": {
+      "weights": "results/training_v3/v3_02_enriched/M5_42_jpeg85/best.pt",
+      "sha256": "7519fc14b66d8947d8a6e027af57d10e18875ca1045bc1ad3f8af203149c124e",
+      "config": {
+        "tag": "M5_42_jpeg85",
+        "stage": "main",
+        "model": "M5",
+        "similarity": true,
+        "seed": 42,
+        "kind": "dice",
+        "mode": "median",
+        "size": 256,
+        "epochs": 8,
+        "family": "B",
+        "manifest": "42c228808e641156ba877109fb58ce953b91a6e946071d1a73eebcfb81f66723",
+        "validation": "837bb339782d2154f34866c30a3b2ac466b0b7540f9e74b556ffe1d332e0ade9",
+        "views_per_epoch": 2198,
+        "steps_per_epoch": 275,
+        "batch": 8,
+        "jpeg_control": true,
+        "rights_note": "Usage académique local autorisé, sans redistribution des données",
+        "script_sha256": "b3fe002ab4bfe5cae232dd04acb28564babd63a259551c337edbc506abbcfee9",
+        "protocol": {
+          "version": "v3_01",
+          "models": {
+            "M2": {
+              "family": "A",
+              "similarity": false,
+              "authorized": true
+            },
+            "M3": {
+              "family": "B",
+              "similarity": false,
+              "authorized": false
+            },
+            "M4": {
+              "family": "A",
+              "similarity": true,
+              "authorized": true
+            },
+            "M5": {
+              "family": "B",
+              "similarity": true,
+              "authorized": false
+            }
+          },
+          "seed": 42,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "schedule": "cosine",
+          "classification_weight": 0.5,
+          "pilot_pairs": 80,
+          "pilot_epochs": 3,
+          "epochs": 8,
+          "patience": 7,
+          "steps_per_epoch": 275,
+          "high_resolution": 384,
+          "high_epochs": 3,
+          "thresholds": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "preprocessing": [
+            "rgb",
+            "clahe",
+            "gaussian",
+            "median",
+            "bilateral",
+            "nlm"
+          ],
+          "losses": [
+            "bce",
+            "dice",
+            "weighted"
+          ],
+          "score": "0.5*F1+0.5*Dice-0.2*FPR-0.2*auth_area",
+          "postprocess": "none",
+          "locked": [
+            "test",
+            "external",
+            "robustness",
+            "reserve"
+          ]
+        }
+      },
+      "thresholds": [
+        0.5,
+        0.7
+      ],
+      "validation": {
+        "epoch": 4,
+        "updates": 1100,
+        "images_seen": 8792,
+        "loss": 1.3878292603926226,
+        "lr": 0.00015000000000000018,
+        "image_threshold": 0.5,
+        "pixel_threshold": 0.7,
+        "seconds": 14.59243620000052,
+        "peak_mb": 1910.0244140625,
+        "tn": 5,
+        "fp": 13,
+        "fn": 3,
+        "tp": 15,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5357142857142857,
+        "recall": 0.8333333333333334,
+        "f1": 0.6521739130434783,
+        "fpr": 0.7222222222222222,
+        "fnr": 0.16666666666666666,
+        "balanced": 0.5555555555555556,
+        "roc_auc": 0.5493827160493827,
+        "pr_auc": 0.5942071655929884,
+        "average_precision": 0.6087176436152217,
+        "auth_area": 0.017428927951388888,
+        "dice": 0.22924748493275787,
+        "iou": 0.15014468343298198,
+        "pixel_precision": 0.18728093309725696,
+        "pixel_recall": 0.3271772392517566,
+        "micro_dice": 0.26968132006549944,
+        "micro_iou": 0.15585644609448934,
+        "micro_pixel_precision": 0.25885102867390736,
+        "micro_pixel_recall": 0.2814574614929559,
+        "scene_dice": 0.1880501262977666,
+        "group_dice": 0.22924748493275787,
+        "objective": 0.2927804689533959
+      }
+    }
+  },
+  "code": {
+    "src/infer_v3.py": "e7d173e4ef25376f2a604cb42c07b8e47652daba15c594565f42c918a3e71d11",
+    "src/forensic_v3.py": "a3cc9726d45ad5f48fd4f0681cebcffb05178525ba8ab8b06064eb0d281dfbd2",
+    "src/pipeline.py": "e22e297d8f4eabec9e9df60b7e13b8b2394fab3fcb38ae4f82734088341daf58",
+    "src/dataset_v2.py": "d70f202f5938db86bb46b1764fca0d0ec01f3497e2717d29673e50bf0170a480",
+    "src/sift_detector.py": "72aa463fb3a8143a87649892e81d5c8a65d19c21d6b59115e2265f1bc956ae0a",
+    "src/metrics_v3.py": "cb4e1aa2dd14e0691362704a41d2c75bc72a46037bf3c721af6cafa13c7dab2b"
+  },
+  "evaluation_script_sha256": "8bc136e132a0cffa48cd4ab45a5d808fffe5a758e71c55c1cbfabed1faa2c390",
+  "metric": "Raw segmentation independent of image decision; gated Dice/IoU also reported, missed positives get zero in gated metrics."
+}

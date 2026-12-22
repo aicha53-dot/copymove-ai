@@ -1,0 +1,59 @@
+{
+  "profile": "gpu",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\aicha\\copymove-ai\\.venv-gpu\\Scripts\\python.exe",
+  "windows": "Windows-11-10.0.26300-SP0",
+  "pip_check": "No broken requirements found.",
+  "torch": "2.9.1+cu128",
+  "torchvision": "0.24.1+cu128",
+  "cuda_available": true,
+  "runtime": "12.8",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "runtime": "12.8",
+    "total_bytes": 8589410304,
+    "matmul_sum": 3680.0,
+    "convolution": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "loss": 56.36241912841797,
+    "backward": true,
+    "synchronized": true,
+    "allocated_bytes": 8524288,
+    "peak_bytes": 8526336,
+    "peak_with_inference_bytes": 39504384
+  },
+  "checkpoint_sha256": "0fd2d9aa46769b31038d4882064aacd3d76d05914b8076ab8e1da9b05b50e1a4",
+  "api_version": "2.0.0",
+  "routes": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/metrics": 200,
+    "/api/science": 200
+  },
+  "images": {
+    "001_F.png": {
+      "max_abs": 1.8775463104248047e-06,
+      "score_delta": 0.0,
+      "mask_flips": 0,
+      "cpu_score": 0.9915384650230408,
+      "api_score": 0.9915384650230408,
+      "decision": 1,
+      "sift": 48,
+      "post_status": 200
+    },
+    "001_O.png": {
+      "max_abs": 1.4901161193847656e-06,
+      "score_delta": 0.0,
+      "mask_flips": 0,
+      "cpu_score": 0.9701817035675049,
+      "api_score": 0.9701817035675049,
+      "decision": 1,
+      "sift": 30,
+      "post_status": 200
+    }
+  }
+}

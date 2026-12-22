@@ -1,0 +1,49 @@
+left,right,decision,evidence
+C001,C010,confirmed,gare et portiques
+C010,C012,confirmed,fronton et statues de la gare
+C002,C031,confirmed,motos et dallage
+C003,C109,confirmed,maison et volets
+C007,C109,guard,tuiles et gouttière similaires avec support limité
+C013,C014,confirmed,arbres et véhicules du parking
+C013,C036,guard,petite partie du toit et arbre
+C017,C018,confirmed,rocaille et panneaux
+C021,C066,guard,toiture et lucarnes avec support local
+C023,C035,confirmed,balcons et stores
+C024,C037,confirmed,livres et ordre des dos
+C025,C033,guard,arrière-plan du théâtre et toiture
+C026,C032,confirmed,parking et voitures alignées
+C029,C074,guard,gravier similaire sans preuve géométrique
+C040,C064,guard,pelouse et panneaux numérotés
+C065,C067,confirmed,parking et places identiques
+V020,V063,confirmed,boîtes et table
+V037,V043,guard,pots et dallage
+V066,V067,guard,service de vaisselle
+CASIA_Au_arc_20046,CASIA_Au_nat_20031,confirmed,port avec rotation
+CASIA_Au_arc_20043,CASIA_Au_arc_20044,confirmed,façades sur le quai
+CASIA_Au_arc_20040,CASIA_Au_arc_20043,confirmed,pont et quai
+CASIA_Au_arc_20040,CASIA_Au_arc_20041,confirmed,tour du pont
+CASIA_Au_arc_20039,CASIA_Au_arc_20041,guard,clocher et berges
+CASIA_Au_arc_20039,CASIA_Au_arc_20042,guard,pont et clocher lointain
+CASIA_Au_arc_20037,CASIA_Au_arc_20042,guard,quai voisin
+CASIA_Au_art_20015,CASIA_Au_sec_20055,confirmed,statue et fontaine
+CASIA_Au_art_20014,CASIA_Au_art_20015,confirmed,sculptures de la fontaine
+CASIA_Au_nat_20032,CASIA_Au_nat_20033,confirmed,monastère dans la montagne
+CASIA_Au_nat_00084,CASIA_Au_nat_00085,confirmed,relief enneigé du lac
+CASIA_Au_nat_00085,CASIA_Au_nat_00086,confirmed,relief et rive
+CASIA_Au_txt_00049,CASIA_Au_txt_00050,guard,motif textile récurrent
+CASIA_Au_txt_00054,CASIA_Au_txt_00059,guard,motif textile récurrent
+CASIA_Au_nat_20010,CASIA_Au_nat_20012,confirmed,formation rocheuse
+CASIA_Au_nat_20010,CASIA_Au_nat_20011,guard,même formation désertique probable
+CASIA_Au_arc_20089,CASIA_Au_arc_20090,confirmed,balcon et fleurs
+CASIA_Au_arc_00016,CASIA_Au_arc_00018,confirmed,place et basilique
+CASIA_Au_nat_20025,CASIA_Au_nat_20026,confirmed,immeubles du littoral
+CASIA_Au_pla_20006,CASIA_Au_pla_20008,guard,champ de fleurs
+CASIA_Au_pla_20008,CASIA_Au_pla_20011,guard,bandes du champ
+CASIA_Au_ani_20062,CASIA_Au_ani_20063,guard,oiseaux et feuillage
+CASIA_Au_ani_20063,CASIA_Au_ani_20064,guard,oiseaux et feuillage
+CASIA_Au_arc_20016,CASIA_Au_arc_20021,guard,maisons et ville en pente
+CASIA_Au_cha_20043,CASIA_Au_cha_20047,guard,pontons sur eau turquoise
+CASIA_Au_art_00087,CASIA_Au_art_00090,reject,rubans et emballages différents
+CASIA_Au_nat_00016,CASIA_Au_pla_20045,reject,collision dHash littoral et lac
+CASIA_Au_art_00028,CASIA_Au_nat_20075,reject,collision dHash sculpture et île
+C023,V044,reject,façade et trottoir

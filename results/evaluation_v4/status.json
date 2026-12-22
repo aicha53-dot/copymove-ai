@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "primary": "M4_42",
+  "partition_sizes": {
+    "test": 48,
+    "robustness": 1152,
+    "external": 182,
+    "reserve": 326
+  },
+  "model_count": 10,
+  "device": "cuda",
+  "no_reselection": true,
+  "limitations": [
+    "Single seed; historical CoMoFoD and COVERAGE benchmarks previously seen; CASIA reserve independent by manifest controls, not absolute proof.",
+    "Grad-CAM is descriptive and does not prove causality or authenticity.",
+    "Latency is local sequential inference, not API latency.",
+    "JPEG control does not prove removal of format bias."
+  ]
+}
